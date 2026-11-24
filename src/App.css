@@ -1,0 +1,41 @@
+.app-layout{
+  display: flex;
+  min-height:100vh;
+}
+
+.main-section{
+  flex: 1;
+  min-width: 0;
+}
+
+.page-content{
+  padding: 35px;
+}
+
+.page-content h1{
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.page-content p{
+  color: var(--text-secondary);
+}
+
+@media(max-width: 769px){
+  .sidebar{
+    width: 190px;
+    padding: 20px 10px;
+  }
+
+  .top-header{
+    padding: 0 15px;
+  }
+
+  .header-search input{
+    width: 150px;
+  }
+
+  .page-content{
+    padding: 20px;
+  }
+}

@@ -1,0 +1,263 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Welcome Section */
+
+.dashboard-welcome {
+  background: var(--primary-light);
+  padding: 28px 32px;
+  border-radius: var(--radius-large);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-welcome h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+  color: var(--text-secondary);
+}
+
+.welcome-icon {
+  background: white;
+  color: var(--primary);
+  padding: 17px;
+  border-radius: 15px;
+}
+
+/* Statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-icon.purple {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.stat-icon.green {
+  background: #E5F7EE;
+  color: var(--success);
+}
+
+.stat-icon.orange {
+  background: #FFF3E1;
+  color: var(--warning);
+}
+
+.stat-card p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.stat-card span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Progress */
+
+.progress-section {
+  background: white;
+  padding: 25px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-heading h2,
+.activity-section h2 {
+  font-size: 18px;
+}
+
+.section-heading span {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 10px;
+  background: var(--primary-light);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 60%;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 20px;
+}
+
+.progress-section > p {
+  font-size: 12px;
+  margin-top: 12px;
+  color: var(--text-secondary);
+}
+
+/* Career Tools */
+
+.tools-section .section-heading p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.tool-card {
+  background: white;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+}
+
+.tool-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.tool-card h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.tool-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.tool-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Recent Activity */
+
+.activity-section {
+  background: white;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.activity-section h2 {
+  margin-bottom: 20px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.activity-icon {
+  background: #E5F7EE;
+  color: var(--success);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.activity-item h4 {
+  font-size: 13px;
+}
+
+.activity-item p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.activity-item > span {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid,
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-welcome {
+    padding: 22px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 20px;
+  }
+}
