@@ -42,6 +42,12 @@ function ResumeAnalyzer() {
         try {
             const text = await extractResumeText(file);
 
+            if(!text.trim()){
+                setError("No readable text found. Please upload a text-based PDF or DOCX.");
+                event.target.value = "";
+                return;
+            }
+
             setExtractedText(text);
             setSelectedFile(file);
 
@@ -92,9 +98,11 @@ function ResumeAnalyzer() {
                             </div>
                             <button 
                                 className="remove-file" 
-                                onClick={()=>{setSelectedFile(null);
-                                setError('');
-                            }}>
+                                onClick={()=>{
+                                    setSelectedFile(null);
+                                    setExtractedText('');
+                                    setError('');
+                                }}>
                                 Remove
                             </button>
                         </div>

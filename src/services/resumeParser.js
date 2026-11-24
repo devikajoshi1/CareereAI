@@ -1,10 +1,12 @@
 import * as pdfjsLib from 'pdfjs-dist';
 
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-
 import mammoth from 'mammoth';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
+// Configure the matching PDF worker
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+
+
 
 // Read PDF files
 async function extractPdfText(file) {
