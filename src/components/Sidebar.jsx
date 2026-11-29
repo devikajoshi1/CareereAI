@@ -1,5 +1,3 @@
-import "./Sidebar.css";
-import {NavLink} from 'react-router-dom';
 import {
   LayoutDashboard,
   FileText,
@@ -11,50 +9,62 @@ import {
   UserRound,
 } from 'lucide-react';
 
+import { NavLink } from 'react-router-dom';
+import './Sidebar.css';
+
 function Sidebar() {
   const menuItems = [
-    { icon: LayoutDashboard, name: 'Dashboard' },
-    { icon: FileText, name: 'Resume Analyzer' },
-    { icon: Search, name: 'Job Matcher' },
-    { icon: Sparkles, name: 'Skills Detector' },
-    { icon: MessageSquare, name: 'Interview Preparation' },
-    { icon: Mic, name: 'Mock Interview' },
-    { icon: BriefcaseBusiness, name: 'Career Suggestions' },
+    { icon: LayoutDashboard, name: 'Dashboard', path: '/' },
+    { icon: FileText, name: 'Resume Analyzer', path: '/resume-analyzer' },
+    { icon: Search, name: 'Job Matcher', path: '/job-matcher' },
+    { icon: Sparkles, name: 'Skills Detector', path: '/skills-detector' },
+    { icon: MessageSquare, name: 'Interview Preparation', path: '/interview-preparation' },
+    { icon: Mic, name: 'Mock Interview', path: '/mock-interview' },
+    { icon: BriefcaseBusiness, name: 'Career Suggestions', path: '/career-suggestions' },
   ];
 
   return (
     <aside className="sidebar">
+
       <div className="sidebar-logo">
         <h2>Career<span>AI</span></h2>
+        <p>Your AI Career Companion</p>
       </div>
 
       <p className="menu-heading">MAIN MENU</p>
 
       <nav className="sidebar-menu">
-        {menuItems.map((item, index) => {
+        {menuItems.map((item) => {
           const Icon = item.icon;
 
           return (
-           <NavLink
-            key={item.name}
-            to={
-                item.name === 'Dashboard' ? '/' : `${item.name
-                                                        .toLocaleLowerCase().replaceAll(' ','-')}`
-            }
-           >
-            <Icon size={20} strokeWidth={1.8}/>
-            {item.name}
-           </NavLink>
+            <NavLink
+              key={item.name}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                `menu-item ${isActive ? 'active' : ''}`
+              }
+            >
+              <Icon size={19} strokeWidth={1.8} />
+              <span>{item.name}</span>
+            </NavLink>
           );
         })}
       </nav>
 
       <div className="sidebar-bottom">
-        <button className="menu-item">
-          <UserRound size={20} strokeWidth={1.8} />
-          My Profile
-        </button>
+        <NavLink
+          to="/profile"
+          className={({ isActive }) =>
+            `menu-item ${isActive ? 'active' : ''}`
+          }
+        >
+          <UserRound size={19} strokeWidth={1.8} />
+          <span>My Profile</span>
+        </NavLink>
       </div>
+
     </aside>
   );
 }

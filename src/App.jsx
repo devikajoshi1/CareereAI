@@ -1,11 +1,18 @@
+import { useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
+import JobMatcher from './pages/JobMatcher';
 import ResumeAnalyzer from './pages/ResumeAnalyzer';
+import SkillsDetector from './pages/SkillsDetector';
+import InterviewPreparation from './pages/InterviewPreparation'
 
 function App() {
+
+  const [resumeText , setResumeText] = useState('');
+
   return (
    <div className="app-layout">
     <Sidebar/>
@@ -23,22 +30,26 @@ function App() {
 
     <Route
       path="/resume-analyzer"
-      element={<ResumeAnalyzer/>}
+      element={<ResumeAnalyzer
+            onResumeExtracted={setResumeText}
+      />}
     />
 
     <Route
       path="/job-matcher"
-      element={<h1>Job Matcher</h1>}
+      element={<JobMatcher
+              resumeText={resumeText}
+      />}
     />
 
     <Route
       path="/skills-detector"
-      element={<h1>Skills Detector</h1>}
+      element={<SkillsDetector resumeText={resumeText}/>}
     />
 
     <Route
       path="/interview-preparation"
-      element={<h1>Interview Preparation</h1>}
+      element={<InterviewPreparation/>}
     />
 
     <Route

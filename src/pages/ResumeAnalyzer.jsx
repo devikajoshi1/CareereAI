@@ -3,7 +3,7 @@ import { useState } from "react";
 import { extractResumeText } from "../services/resumeParser";
 import "./ResumeAnalyzer.css";
 
-function ResumeAnalyzer() {
+function ResumeAnalyzer({onResumeExtracted}) {
     const [selectedFile, setSelectedFile] = useState(null);
     const [error, setError] = useState('');
 
@@ -50,6 +50,8 @@ function ResumeAnalyzer() {
 
             setExtractedText(text);
             setSelectedFile(file);
+
+            onResumeExtracted(text);
 
         } catch (error) {
             setError("Unable to read this resume. Please try another file.");

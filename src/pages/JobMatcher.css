@@ -1,0 +1,144 @@
+.job-matcher{
+    width: 100%;
+}
+
+.job-matcher-heading{
+    margin-bottom: 30px;
+}
+
+.job-matcher-heading h1{
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.job-matcher-heading p{
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.matcher-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.matcher-card{
+    background: var(--surface);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius:  var(--radius-large);
+    box-shadow: var(--shadow);
+}
+
+.matcher-card h2{
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.matcher-card p{
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.matcher-card textarea{
+    width: 100%;
+    min-height: 250px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    resize: vertical;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.matcher-card textarea:focus{
+    border-color: var(--primary);
+}
+
+.analyze-button{
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.analyze-button:hover{
+    background: var(--primary-dark);
+}
+
+.matcher-error{
+    margin-top: 18px;
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.analysis-results{
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+.analysis-results h2{
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.match-score{
+    text-align: center;
+    padding: 25px;
+    background: var(--primary-light);
+    border-radius: var(--radius);
+    margin-bottom: 25px;
+}
+
+.match-score h3{
+    font-size: 42px;
+    color: var(--primary);
+}
+
+.match-score p{
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.skills-results{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.skills-results h3{
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.skills-results span{
+    display: inline-block;
+    padding: 7px 12px;
+    margin: 4px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+@media(max-width : 550){
+    .skills-results{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 768px){
+    .matcher-container{
+        grid-template-columns: 1fr;
+    }
+}
