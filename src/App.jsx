@@ -10,6 +10,7 @@ import JobMatcher from './pages/JobMatcher';
 import MockInterview from './pages/MockInterview';
 import ResumeAnalyzer from './pages/ResumeAnalyzer';
 import SkillsDetector from './pages/SkillsDetector';
+import Profile from './pages/Profile';
 
 function App() {
 
@@ -62,6 +63,10 @@ function App() {
     <Route
       path="/career-suggestions"
       element={<CareerSuggestions resumeText={resumeText}/>}
+    />
+    <Route
+      path='/profile'
+      element={<Profile/>}
     />
 
   </Routes>
