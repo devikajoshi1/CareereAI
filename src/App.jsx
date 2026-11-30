@@ -3,11 +3,13 @@ import { Route, Routes } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
+import CareerSuggestions from './pages/CareerSuggestions';
 import Dashboard from './pages/Dashboard';
+import InterviewPreparation from './pages/InterviewPreparation';
 import JobMatcher from './pages/JobMatcher';
+import MockInterview from './pages/MockInterview';
 import ResumeAnalyzer from './pages/ResumeAnalyzer';
 import SkillsDetector from './pages/SkillsDetector';
-import InterviewPreparation from './pages/InterviewPreparation'
 
 function App() {
 
@@ -54,12 +56,12 @@ function App() {
 
     <Route
       path="/mock-interview"
-      element={<h1>Mock Interview</h1>}
+      element={<MockInterview/>}
     />
 
     <Route
       path="/career-suggestions"
-      element={<h1>Career Suggestions</h1>}
+      element={<CareerSuggestions resumeText={resumeText}/>}
     />
 
   </Routes>

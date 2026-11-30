@@ -1,0 +1,134 @@
+.career-suggestions {
+  width: 100%;
+}
+
+.career-heading {
+  margin-bottom: 28px;
+}
+
+.career-heading h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.career-heading p {
+  color: var(--text-secondary);
+}
+
+.career-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  padding: 35px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.career-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 15px;
+}
+
+.career-intro h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.career-intro p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.career-intro button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.career-intro button:hover {
+  background: var(--primary-dark);
+}
+
+.career-intro button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.career-intro .career-warning {
+  margin-top: 15px;
+  margin-bottom: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.career-results {
+  margin-top: 30px;
+}
+
+.career-results > h2 {
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.career-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.career-card h3 {
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.career-card > p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.career-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  margin: 17px 0 12px;
+}
+
+.career-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.career-skills span {
+  padding: 7px 13px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.learning-skills span {
+  background: #E8F6EF;
+  color: var(--success);
+}
