@@ -1,41 +1,128 @@
-import { useState } from 'react';
-import { Sparkles, CheckCircle, AlertCircle } from 'lucide-react';
-import './SkillsDetector.css';
+import { useState } from "react";
+import {
+  Sparkles,
+  CheckCircle,
+  AlertCircle,
+} from "lucide-react";
+
+import { askGemini } from "../services/aiService";
+import "./SkillsDetector.css";
 
 function SkillsDetector({ resumeText }) {
-  const [detectedSkills, setDetectedSkills] = useState([]);
+  const [analysis, setAnalysis] = useState(null);
+  const [error, setError] = useState("");
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
 
-  const skills = [
-    'HTML', 'CSS', 'JavaScript', 'React',
-    'Bootstrap', 'Java', 'Spring Boot',
-    'SQL', 'MySQL', 'Python', 'Node.js',
-    'Git', 'REST API'
-  ];
+  async function handleDetectSkills() {
+    setError("");
+    setAnalysis(null);
 
-  function handleDetectSkills() {
     if (!resumeText) {
-      setDetectedSkills([]);
+      setError("Please upload your resume first.");
       return;
     }
 
-    const normalizedResume = resumeText.toLowerCase();
+    // Get career goal from My Profile
+    let careerGoal = "Not specified";
 
-    const foundSkills = skills.filter((skill) =>
-      normalizedResume.includes(skill.toLowerCase())
-    );
+    try {
+      const savedProfile = localStorage.getItem("careerAIProfile");
 
-    setDetectedSkills(foundSkills);
+      if (savedProfile) {
+        const profile = JSON.parse(savedProfile);
+        careerGoal = profile.careerGoal || "Not specified";
+      }
+    } catch (err) {
+      console.error("Profile Error:", err);
+    }
+
+    const prompt = `
+You are an experienced technical recruiter and career advisor.
+
+Analyze the candidate's resume and identify their skills.
+
+Candidate's career goal: ${careerGoal}
+
+IMPORTANT RULES:
+- Identify only skills supported by the resume.
+- Do not invent skills or experience.
+- Do not assume a skill just because it is commonly used.
+- Provide a short evidence phrase from the resume for every detected skill.
+- Separate technical skills and soft skills.
+- Do not assume proficiency levels.
+- Recommend useful skills to learn based on the candidate's career goal.
+- Recommended skills must not be presented as skills the candidate already knows.
+
+Return ONLY valid JSON. Do not use Markdown code fences.
+
+Use this structure:
+
+{
+  "technicalSkills": [
+    {
+      "skill": "React.js",
+      "evidence": "Exact phrase from resume"
+    }
+  ],
+  "softSkills": [
+    {
+      "skill": "Communication",
+      "evidence": "Exact phrase from resume"
+    }
+  ],
+  "recommendedSkills": [
+    "Skill name"
+  ],
+  "learningSuggestions": [
+    "Specific learning suggestion"
+  ],
+  "summary": "Short summary of the candidate's skills"
+}
+
+CANDIDATE RESUME:
+${resumeText}
+`;
+
+    try {
+      setIsAnalyzing(true);
+
+      const result = await askGemini(prompt);
+
+      const cleanResult = result
+        .replace(/```json/gi, "")
+        .replace(/```/g, "")
+        .trim();
+
+      const parsedResult = JSON.parse(cleanResult);
+
+      setAnalysis(parsedResult);
+
+    } catch (err) {
+      console.error("Skills Detector Error:", err);
+
+      setError(
+        "Unable to analyze your skills right now. Please try again."
+      );
+
+    } finally {
+      setIsAnalyzing(false);
+    }
   }
 
   return (
     <div className="skills-detector">
 
       <div className="skills-heading">
-        <h1>Skills Detector</h1>
-        <p>Discover the technical skills mentioned in your resume.</p>
+        <h1>AI Skills Detector</h1>
+
+        <p>
+          Discover your strengths and identify skills
+          you can learn for your career.
+        </p>
       </div>
 
       <div className="skills-card">
+
         <div className="skills-icon">
           <Sparkles size={25} />
         </div>
@@ -43,47 +130,102 @@ function SkillsDetector({ resumeText }) {
         <h2>Analyze Your Skills</h2>
 
         <p>
-          Upload your resume in Resume Analyzer
-          to discover your technical skills.
+          Let AI identify your technical skills,
+          soft skills and learning opportunities.
         </p>
 
         <button
           className="detect-button"
           onClick={handleDetectSkills}
+          disabled={isAnalyzing}
         >
-          Detect My Skills
+          {isAnalyzing
+            ? "Analyzing Skills..."
+            : "Detect My Skills"}
         </button>
+
       </div>
 
       {!resumeText && (
         <p className="skills-message">
+          <AlertCircle size={18} />
           Please upload your resume first.
         </p>
       )}
 
-      {detectedSkills.length > 0 && (
-        <div className="detected-skills">
-          <h2>
-            <CheckCircle size={21} />
-            Detected Skills
-          </h2>
-
-          <p>
-            We found {detectedSkills.length} skills in your resume.
-          </p>
-
-          <div className="skills-list">
-            {detectedSkills.map((skill) => (
-              <span key={skill}>{skill}</span>
-            ))}
-          </div>
-        </div>
+      {isAnalyzing && (
+        <p className="skills-message">
+          Gemini is analyzing your resume. Please wait...
+        </p>
       )}
 
-      {resumeText && detectedSkills.length === 0 && (
-        <div className="skills-message">
+      {error && (
+        <p className="skills-message">
           <AlertCircle size={18} />
-          Click Detect My Skills to analyze your resume.
+          {error}
+        </p>
+      )}
+
+      {analysis && (
+        <div className="detected-skills">
+
+          <h2>
+            <CheckCircle size={21} />
+            Your Skills Analysis
+          </h2>
+
+          <p>{analysis.summary}</p>
+
+          <div className="skills-result-group">
+
+            <h3>Technical Skills</h3>
+
+            {analysis.technicalSkills.map((item, index) => (
+              <div key={index} className="skill-evidence">
+                <span>{item.skill}</span>
+                <p>Evidence: {item.evidence}</p>
+              </div>
+            ))}
+
+          </div>
+
+          <div className="skills-result-group">
+
+            <h3>Soft Skills</h3>
+
+            {analysis.softSkills.map((item, index) => (
+              <div key={index} className="skill-evidence">
+                <span>{item.skill}</span>
+                <p>Evidence: {item.evidence}</p>
+              </div>
+            ))}
+
+          </div>
+
+          <div className="skills-result-group">
+
+            <h3>Recommended Skills to Learn</h3>
+
+            <div className="skills-list">
+              {analysis.recommendedSkills.map((skill, index) => (
+                <span key={index}>{skill}</span>
+              ))}
+            </div>
+
+          </div>
+
+          <div className="skills-result-group">
+
+            <h3>Learning Suggestions</h3>
+
+            {analysis.learningSuggestions.map((suggestion, index) => (
+              <p key={index}>
+                {index + 1}. {suggestion}
+              </p>
+            ))}
+
+          </div>
+
         </div>
       )}
 
