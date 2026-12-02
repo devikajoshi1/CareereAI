@@ -52,7 +52,7 @@ function App() {
 
     <Route
       path="/interview-preparation"
-      element={<InterviewPreparation/>}
+      element={<InterviewPreparation resumeText={resumeText} />}
     />
 
     <Route
