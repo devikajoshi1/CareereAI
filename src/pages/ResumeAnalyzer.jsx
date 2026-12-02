@@ -120,6 +120,14 @@ ${extractedText}
             const result = await askGemini(prompt);
             setAnalysis(result);
 
+            localStorage.setItem(
+                "careerAIResumeAnalysis",
+                JSON.stringify({
+                    completed:true,
+                    completedAt: new Date().toISOString(),
+                })
+            );
+
         } catch (error) {
             console.error(error);
 

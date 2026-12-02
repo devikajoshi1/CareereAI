@@ -152,6 +152,13 @@ Use exactly this structure:
       // Display fresh questions
       setQuestions(freshQuestions);
 
+      localStorage.setItem(
+        "careerAICurrentInterviewStats",
+        JSON.stringify({
+            totalQuestions: freshQuestions.length,
+        })
+      );
+
       // Save generated questions in browser storage
       const updatedHistory = [
         ...previousQuestions,
@@ -161,6 +168,15 @@ Use exactly this structure:
       localStorage.setItem(
         "careerAIInterviewHistory",
         JSON.stringify(updatedHistory)
+      );
+
+      //save total number of generated interview questions
+      localStorage.setItem(
+        "careerAIInterviewStats",
+        JSON.stringify({
+            totalQuestionGenerated: updatedHistory.length,
+            completedAt: new Date().toISOString(),
+        })
       );
 
     } catch (err) {
