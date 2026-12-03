@@ -8,6 +8,21 @@ import { askGemini } from '../services/aiService';
 
 import './CareerSuggestions.css';
 
+function calculateReadinessScore(career) {
+    const matchedCount = career.matchedSkills?.length || 0;
+    const learningCount = career.learn?.length || 0;
+
+    const totalSkills = matchedCount + learningCount;
+
+    if (totalSkills === 0) {
+        return 0;
+    }
+
+    return Math.round(
+        (matchedCount / totalSkills) * 100
+    );
+}
+
 
 function CareerSuggestions({ resumeText }) {
     const [showSuggestions, setShowSuggestions] = useState(false);
@@ -26,8 +41,8 @@ function CareerSuggestions({ resumeText }) {
         setShowSuggestions(false);
 
         const savedProfile = JSON.parse(
-    localStorage.getItem('careerAIProfile') || '{}'
-);
+            localStorage.getItem('careerAIProfile') || '{}'
+        );
 
         const prompt = `
         Analyze the following resume and recommend
@@ -72,7 +87,7 @@ function CareerSuggestions({ resumeText }) {
         ]
     `;
 
-       
+
 
         try {
             const response = await askGemini(prompt);
@@ -156,6 +171,26 @@ function CareerSuggestions({ resumeText }) {
                     {aiSuggestions.length > 0 ? (
                         aiSuggestions.map((career) => (
                             <div className="career-card" key={career.title}>
+
+                                <div className="readiness-section">
+                                    <div className="readiness-heading">
+                                        <h4>Career Readiness</h4>
+
+                                        <span>
+                                            {calculateReadinessScore(career)}%
+                                        </span>
+                                    </div>
+
+                                    <div className="readiness-progress">
+                                        <div
+                                            className="readiness-progress-fill"
+                                            style={{
+                                                width: `${calculateReadinessScore(career)}%`,
+                                            }}
+                                        ></div>
+                                    </div>
+                                </div>
+
                                 <h3>{career.title}</h3>
 
                                 <p>{career.description}</p>
