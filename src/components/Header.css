@@ -138,3 +138,45 @@
     display: none;
   }
 }
+.user-info {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+.header-search {
+    position: relative;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 100%;
+    min-width: 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    z-index: 1000;
+}
+
+.search-result-item {
+    display: block;
+    padding: 11px 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.search-result-item:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.no-search-results {
+    padding: 12px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
