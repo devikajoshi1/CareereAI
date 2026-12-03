@@ -172,3 +172,32 @@
   background: #E8F6EF;
   color: var(--success);
 }
+.career-strengths {
+    margin: 16px 0;
+    padding: 14px;
+    background: #EAF8F0;
+    border-radius: var(--radius);
+}
+
+.career-strengths h4 {
+    color: #16834A;
+    margin-bottom: 6px;
+}
+
+.career-strengths p {
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.career-gaps {
+    margin-top: 14px;
+    padding: 14px;
+    background: #FFF5E8;
+    border-radius: var(--radius);
+}
+
+.career-gaps p {
+    color: #98621B;
+    font-size: 13px;
+    line-height: 1.5;
+}
