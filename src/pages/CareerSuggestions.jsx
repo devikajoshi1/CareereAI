@@ -25,6 +25,10 @@ function CareerSuggestions({ resumeText }) {
         setError('');
         setShowSuggestions(false);
 
+        const savedProfile = JSON.parse(
+    localStorage.getItem('careerAIProfile') || '{}'
+);
+
         const prompt = `
         Analyze the following resume and recommend
         3 suitable career paths for this candidate.
@@ -32,7 +36,23 @@ function CareerSuggestions({ resumeText }) {
         Resume:
         ${resumeText}
 
+        Candidate Profile:
+        - Career Goal: ${savedProfile.careerGoal || 'Not specified'}
+        - Experience Level: ${savedProfile.experience || 'Not specified'}
+        - Technical Skills: ${savedProfile.skills || 'Not specified'}
+
+        
         Return only a valid JSON array.
+
+        Prioritize the candidate's selected career goal.
+
+        Recommend roles suitable for their experience level.
+        If the candidate is a fresher, focus on entry-level
+        jobs and realistic career paths.
+
+        Do not recommend senior-level roles to freshers.
+        Consider both resume skills and profile information.
+
         Do not include markdown or explanations outside JSON.
 
         Each career must contain:
@@ -51,6 +71,8 @@ function CareerSuggestions({ resumeText }) {
             }
         ]
     `;
+
+       
 
         try {
             const response = await askGemini(prompt);
