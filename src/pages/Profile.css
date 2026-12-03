@@ -130,3 +130,55 @@
     padding: 20px;
   }
 }
+
+.profile-completion {
+    background: var(--surface);
+    padding: 22px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+
+.completion-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.completion-heading h3 {
+    color: var(--text-primary);
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.completion-heading p,
+.completion-fields {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.completion-heading span {
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.completion-progress {
+    height: 9px;
+    background: var(--primary-light);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.completion-progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.completion-fields {
+    margin-top: 10px;
+}
