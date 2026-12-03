@@ -1,263 +1,343 @@
+/* Main Dashboard */
+
 .dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
 }
 
 /* Welcome Section */
 
 .dashboard-welcome {
-  background: var(--primary-light);
-  padding: 28px 32px;
-  border-radius: var(--radius-large);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    background: linear-gradient(
+        120deg,
+        #EEEAFE,
+        #F5F2FF
+    );
+    padding: 32px;
+    border-radius: var(--radius-large);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #E5DFFF;
 }
 
 .dashboard-welcome h1 {
-  font-size: 25px;
-  margin-bottom: 8px;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 9px;
 }
 
 .dashboard-welcome p {
-  color: var(--text-secondary);
+    color: var(--text-secondary);
+    font-size: 14px;
 }
 
 .welcome-icon {
-  background: white;
-  color: var(--primary);
-  padding: 17px;
-  border-radius: 15px;
+    background: white;
+    color: var(--primary);
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
 }
 
-/* Statistics */
+/* Statistics Cards */
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.starts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
 .stat-card {
-  background: white;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+    background: var(--surface);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(32, 36, 58, 0.08);
 }
 
 .stat-icon {
-  width: 45px;
-  height: 45px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  margin-bottom: 16px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    margin-bottom: 18px;
 }
 
 .stat-icon.purple {
-  background: var(--primary-light);
-  color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .stat-icon.green {
-  background: #E5F7EE;
-  color: var(--success);
+    background: #E5F7EE;
+    color: var(--success);
 }
 
 .stat-icon.orange {
-  background: #FFF3E1;
-  color: var(--warning);
+    background: #FFF3E1;
+    color: var(--warning);
 }
 
-.stat-card p {
-  color: var(--text-secondary);
-  font-size: 13px;
+.stat-card > p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 7px;
 }
 
 .stat-card h2 {
-  font-size: 25px;
-  margin: 5px 0;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 7px;
 }
 
-.stat-card span {
-  font-size: 11px;
-  color: var(--text-secondary);
+.stat-card > span {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
 }
 
-/* Progress */
+/* Career Progress */
 
 .progress-section {
-  background: white;
-  padding: 25px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 27px;
+    border-radius: var(--radius-large);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
 }
 
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
 }
 
 .section-heading h2,
 .activity-section h2 {
-  font-size: 18px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
 }
 
 .section-heading span {
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 600;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .progress-bar {
-  height: 10px;
-  background: var(--primary-light);
-  border-radius: 20px;
-  overflow: hidden;
+    height: 11px;
+    background: var(--primary-light);
+    border-radius: 20px;
+    overflow: hidden;
 }
 
 .progress-fill {
-  width: 60%;
-  height: 100%;
-  background: var(--primary);
-  border-radius: 20px;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        #958CF5
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
 }
 
 .progress-section > p {
-  font-size: 12px;
-  margin-top: 12px;
-  color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 13px;
+    color: var(--text-secondary);
 }
 
 /* Career Tools */
 
 .tools-section .section-heading p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin-top: 5px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 6px;
 }
 
 .tools-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
 .tool-card {
-  background: white;
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: transform 0.2s;
+    background: var(--surface);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
 }
 
 .tool-card:hover {
-  transform: translateY(-4px);
+    transform: translateY(-5px);
+    border-color: #D8D1FF;
+    box-shadow: 0 10px 28px rgba(99, 91, 219, 0.10);
 }
 
 .tool-icon {
-  width: 45px;
-  height: 45px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--primary-light);
-  color: var(--primary);
-  border-radius: 12px;
-  margin-bottom: 15px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 13px;
+    margin-bottom: 17px;
 }
 
 .tool-card h3 {
-  font-size: 16px;
-  margin-bottom: 7px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
 }
 
 .tool-card p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 18px;
 }
 
 .tool-button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: none;
-  border: none;
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap 0.2s ease;
+}
+
+.tool-button:hover {
+    gap: 11px;
 }
 
 /* Recent Activity */
 
 .activity-section {
-  background: white;
-  padding: 25px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+    background: var(--surface);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
 }
 
 .activity-section h2 {
-  margin-bottom: 20px;
+    margin-bottom: 20px;
 }
 
 .activity-item {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
 }
 
 .activity-icon {
-  background: #E5F7EE;
-  color: var(--success);
-  padding: 10px;
-  border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .activity-item h4 {
-  font-size: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
 }
 
 .activity-item p {
-  font-size: 12px;
-  color: var(--text-secondary);
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
 }
 
 .activity-item > span {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
 }
-
-/* Responsive */
+/* Responsive Design */
 
 @media (max-width: 900px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    .starts-grid,
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 600px) {
-  .stats-grid,
-  .tools-grid {
-    grid-template-columns: 1fr;
-  }
+    .dashboard {
+        gap: 20px;
+    }
 
-  .dashboard-welcome {
-    padding: 22px;
-  }
+    .starts-grid,
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .dashboard-welcome h1 {
-    font-size: 20px;
-  }
+    .dashboard-welcome {
+        padding: 22px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 21px;
+    }
+
+    .welcome-icon {
+        padding: 13px;
+    }
+
+    .stat-card,
+    .tool-card {
+        padding: 20px;
+    }
+
+    .progress-section,
+    .activity-section {
+        padding: 20px;
+    }
+
+    .activity-item {
+        gap: 10px;
+    }
+
+    .activity-item > span {
+        font-size: 10px;
+    }
 }

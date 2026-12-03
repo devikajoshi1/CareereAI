@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation, Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import './App.css';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
@@ -16,11 +17,19 @@ function App() {
 
   const [resumeText , setResumeText] = useState('');
 
+  const location = useLocation();
+
   return (
    <div className="app-layout">
     <Sidebar/>
 
     <div className="main-section">
+      {location.pathname !== "/" &&(
+        <Link to='/' className="back-dashboard-button">
+          <ArrowLeft size={18}/>
+          Back to Dashboard
+        </Link>
+      )}
       <Header/>
 
       <main className="page-content">
