@@ -114,18 +114,20 @@
 }
 
 .career-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 20px;
 }
 
 .career-skills span {
-  padding: 7px 13px;
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+    display: inline-flex;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .learning-skills span {
